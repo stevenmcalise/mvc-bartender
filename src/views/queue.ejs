@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>Order Queue</h2>
+
+  <% if (!queue || queue.length === 0) { %>
+    <p>No queued orders.</p>
+  <% } else { %>
+    <% queue.forEach(o => { %>
+      <div class="order">
+        <div class="meta">Order #<strong><%= o.id %></strong> — placed <%= o.created_at %></div>
+        <ul>
+          <% o.items.forEach(i => { %>
+            <li><%= i.qty %> × <%= i.name %> ($<%= (i.price_cents/100).toFixed(2) %>)</li>
+          <% }) %>
+        </ul>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <div><strong>Total:</strong> $<%= (o.total_cents/100).toFixed(2) %></div>
+          <form method="POST" action="/orders/<%= o.id %>/ready">
+            <button type="submit">Mark Ready for Pickup</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>

@@ -1,0 +1,10 @@
+<div class="card">
+  <h2>Welcome</h2>
+
+  <% if (typeof flash !== 'undefined' && flash) { %>
+    <div class="flash"><%= flash %></div>
+  <% } %>
+
+  <p>Patrons: place a cocktail order from the <a href="/menu">menu</a>.</p>
+  <p>Bartenders: view the <a href="/queue">order queue</a> and mark drinks ready for pickup.</p>
+</div>
